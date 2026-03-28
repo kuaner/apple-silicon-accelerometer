@@ -10,8 +10,28 @@ let package = Package(
             targets: ["AppleSiliconAccelerometer"]
         ),
         .executable(
-            name: "AppleSiliconAccelerometerExample",
-            targets: ["AppleSiliconAccelerometerExample"]
+            name: "accel-dashboard",
+            targets: ["accel-dashboard"]
+        ),
+        .executable(
+            name: "accel-basic",
+            targets: ["accel-basic"]
+        ),
+        .executable(
+            name: "accel-orientation",
+            targets: ["accel-orientation"]
+        ),
+        .executable(
+            name: "accel-streaming",
+            targets: ["accel-streaming"]
+        ),
+        .executable(
+            name: "accel-filters",
+            targets: ["accel-filters"]
+        ),
+        .executable(
+            name: "accel-all-sensors",
+            targets: ["accel-all-sensors"]
         ),
     ],
     targets: [
@@ -20,9 +40,34 @@ let package = Package(
             path: "Sources/AppleSiliconAccelerometer"
         ),
         .executableTarget(
-            name: "AppleSiliconAccelerometerExample",
+            name: "accel-dashboard",
             dependencies: ["AppleSiliconAccelerometer"],
             path: "Sources/Example"
+        ),
+        .executableTarget(
+            name: "accel-basic",
+            dependencies: ["AppleSiliconAccelerometer"],
+            path: "Examples/basic"
+        ),
+        .executableTarget(
+            name: "accel-orientation",
+            dependencies: ["AppleSiliconAccelerometer"],
+            path: "Examples/orientation"
+        ),
+        .executableTarget(
+            name: "accel-streaming",
+            dependencies: ["AppleSiliconAccelerometer"],
+            path: "Examples/streaming"
+        ),
+        .executableTarget(
+            name: "accel-filters",
+            dependencies: ["AppleSiliconAccelerometer"],
+            path: "Examples/filters"
+        ),
+        .executableTarget(
+            name: "accel-all-sensors",
+            dependencies: ["AppleSiliconAccelerometer"],
+            path: "Examples/all-sensors"
         ),
         .testTarget(
             name: "AppleSiliconAccelerometerTests",

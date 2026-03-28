@@ -33,7 +33,7 @@ ioreg -l -w0 | grep AppleSPUHIDDevice
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/YOUR_USER/apple-silicon-accelerometer.git", branch: "main"),
+    .package(url: "https://github.com/kuaner/apple-silicon-accelerometer.git", branch: "main"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: ["AppleSiliconAccelerometer"]),
@@ -45,18 +45,47 @@ In Xcode: **File > Add Package Dependencies** and paste the repository URL.
 ### Build from Source
 
 ```bash
-git clone https://github.com/YOUR_USER/apple-silicon-accelerometer.git
+git clone https://github.com/kuaner/apple-silicon-accelerometer.git
 cd apple-silicon-accelerometer
 swift build
 ```
 
-### Run the Dashboard Example
+### Run Examples
+
+Sensor data requires root. Standard SPM usage:
 
 ```bash
-sudo swift run AppleSiliconAccelerometerExample
+# Standard way (build + run in one command)
+sudo swift run accel-dashboard
+sudo swift run accel-basic
+sudo swift run accel-orientation
+sudo swift run accel-streaming
+sudo swift run accel-filters
+sudo swift run accel-all-sensors
+
+# Or build once, run binary directly
+swift build
+sudo .build/debug/accel-basic
 ```
 
-Press `Ctrl+C` to exit.
+> **Note**: `sudo swift run` creates `.build` files owned by root.
+> After running with sudo, subsequent non-sudo builds will fail with permission errors.
+> Fix with `sudo chown -R $(whoami) .build` or `sudo rm -rf .build`.
+>
+> Alternatively, use the provided Makefile which handles this automatically:
+
+```bash
+make dashboard       # TUI dashboard with all sensors
+make basic           # Read accel + gyro
+make orientation     # Mahony AHRS roll/pitch/yaw
+make streaming       # AsyncStream async/await
+make filters         # Kalman gravity removal, peak detection
+make all-sensors     # All sensors + CSV recording demo
+make test            # Unit tests (no sudo needed)
+make clean           # Remove .build
+```
+
+Press `Ctrl+C` to exit any example.
 
 ## Quick Start
 
@@ -210,12 +239,19 @@ Sources/AppleSiliconAccelerometer/
 ├── Filters.swift        # Signal processing (Kalman, Butterworth, median, etc.)
 └── Recording.swift      # CSV recording
 
+Examples/
+├── basic/main.swift         # Read accel + gyro
+├── orientation/main.swift   # AHRS roll/pitch/yaw
+├── streaming/main.swift     # AsyncStream async/await
+├── filters/main.swift       # Kalman, peak detection, vibration RMS
+├── all-sensors/main.swift   # All sensors + CSV recording
+└── (dashboard is Sources/Example/main.swift)
+
 Tests/
 └── AppleSiliconAccelerometerTests/
     └── AppleSiliconAccelerometerTests.swift  # 52 unit tests
 
-Sources/Example/
-└── main.swift           # Live TUI dashboard (requires sudo)
+Makefile                        # Convenience wrapper (auto-fixes .build ownership)
 ```
 
 ## Running Tests
