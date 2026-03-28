@@ -240,12 +240,12 @@ Sources/AppleSiliconAccelerometer/
 └── Recording.swift      # CSV recording
 
 Examples/
+├── dashboard/main.swift     # Full TUI dashboard with all sensors
 ├── basic/main.swift         # Read accel + gyro
 ├── orientation/main.swift   # AHRS roll/pitch/yaw
 ├── streaming/main.swift     # AsyncStream async/await
 ├── filters/main.swift       # Kalman, peak detection, vibration RMS
-├── all-sensors/main.swift   # All sensors + CSV recording
-└── (dashboard is Sources/Example/main.swift)
+└── all-sensors/main.swift   # All sensors + CSV recording
 
 Tests/
 └── AppleSiliconAccelerometerTests/

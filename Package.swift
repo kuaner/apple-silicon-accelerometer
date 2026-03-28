@@ -42,7 +42,7 @@ let package = Package(
         .executableTarget(
             name: "accel-dashboard",
             dependencies: ["AppleSiliconAccelerometer"],
-            path: "Sources/Example"
+            path: "Examples/dashboard"
         ),
         .executableTarget(
             name: "accel-basic",

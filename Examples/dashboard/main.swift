@@ -147,8 +147,8 @@ if args.contains("--check") {
     print("""
     Apple Silicon Sensor Dashboard
 
-    sudo swift run AppleSiliconAccelerometerExample         # Live dashboard
-    swift run AppleSiliconAccelerometerExample --check      # Check sensors (no root)
+    sudo swift run accel-dashboard         # Live dashboard
+    swift run accel-dashboard --check      # Check sensors (no root)
     """)
 } else {
     do {
@@ -156,7 +156,7 @@ if args.contains("--check") {
     } catch {
         print("Error: \(error.localizedDescription)")
         if case .permissionDenied = error as? SensorError {
-            print("\nRun with: sudo swift run AppleSiliconAccelerometerExample")
+            print("\nRun with: sudo swift run accel-dashboard")
         }
     }
 }
